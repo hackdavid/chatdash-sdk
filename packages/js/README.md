@@ -8,6 +8,9 @@ all over one hosted API with one API key.
 npm i chatdash
 ```
 
+**Two methods are the whole API:** `send` (outbound: render → payloads) and `parse`
+(inbound: webhook → event). `preview` and `capabilities` are optional helpers.
+
 ## Usage
 
 ```ts

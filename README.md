@@ -66,10 +66,15 @@ See [packages/mcp](packages/mcp) for clients that need a local launcher.
 
 ## What you can do
 
-- **`send`** — render a message to a channel/provider's payload(s).
-- **`preview`** — see how it renders + any warnings, without hosting images.
-- **`parse`** — turn an inbound provider webhook into one normalized event.
-- **`capabilities`** — the widget vocabulary and per-channel limits.
+Two core methods — one per direction — are the whole product:
+
+- **`send`** — *outbound*: render a message to a channel/provider's payload(s). (Pure render; it doesn't transmit — your transport or the provider delivers it.)
+- **`parse`** — *inbound*: turn a provider webhook into one normalized event.
+
+Two optional helpers you can ignore:
+
+- **`preview`** — `send` with a lighter response (text preview + warnings only).
+- **`capabilities`** — the widget vocabulary and per-channel limits (discovery).
 
 The widget vocabulary (text, cards, tables, charts, forms, …) is documented at
 [chatdash.dev/docs](https://chatdash.dev/docs) and returned live by `capabilities()`.
