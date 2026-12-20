@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chatdash"
+version = "0.1.0"
+description = "Official chatdash SDK — render agent UIs to WhatsApp/Slack payloads and parse webhooks, over one hosted API with one API key."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "chatdash" }]
+keywords = ["chatdash", "whatsapp", "slack", "ai", "agents", "mcp", "messaging", "sdk"]
+dependencies = ["httpx>=0.24"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications :: Chat",
+  "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://chatdash.dev"
+Documentation = "https://chatdash.dev/docs"
+Repository = "https://github.com/chatdash/chatdash_sdk"
+Changelog = "https://github.com/chatdash/chatdash_sdk/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["chatdash"]

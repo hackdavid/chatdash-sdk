@@ -1,0 +1,35 @@
+{
+  "name": "chatdash",
+  "version": "0.1.0",
+  "description": "Official chatdash SDK — render agent UIs to WhatsApp/Slack payloads and parse webhooks, over one hosted API with one API key.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["chatdash", "whatsapp", "slack", "ai", "agents", "mcp", "messaging", "sdk"],
+  "homepage": "https://chatdash.dev",
+  "bugs": { "url": "https://github.com/chatdash/chatdash_sdk/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/chatdash/chatdash_sdk.git", "directory": "packages/js" },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
