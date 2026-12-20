@@ -24,8 +24,9 @@ classifiers = [
 [project.urls]
 Homepage = "https://chatdash.dev"
 Documentation = "https://chatdash.dev/docs"
-Repository = "https://github.com/chatdash/chatdash_sdk"
-Changelog = "https://github.com/chatdash/chatdash_sdk/blob/main/CHANGELOG.md"
+Repository = "https://github.com/hackdavid/chatdash-sdk"
+Issues = "https://github.com/hackdavid/chatdash-sdk/issues"
+Changelog = "https://github.com/hackdavid/chatdash-sdk/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["chatdash"]

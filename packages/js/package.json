@@ -21,10 +21,12 @@
     "test": "node --import tsx --test test/*.test.ts",
     "prepublishOnly": "npm run build"
   },
-  "keywords": ["chatdash", "whatsapp", "slack", "ai", "agents", "mcp", "messaging", "sdk"],
+  "keywords": ["chatdash", "whatsapp", "slack", "ai", "agents", "mcp", "messaging", "sdk", "chatbot", "webhooks"],
+  "author": "chatdash (https://chatdash.dev)",
   "homepage": "https://chatdash.dev",
-  "bugs": { "url": "https://github.com/chatdash/chatdash_sdk/issues" },
-  "repository": { "type": "git", "url": "git+https://github.com/chatdash/chatdash_sdk.git", "directory": "packages/js" },
+  "bugs": { "url": "https://github.com/hackdavid/chatdash-sdk/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/hackdavid/chatdash-sdk.git", "directory": "packages/js" },
+  "publishConfig": { "access": "public" },
   "engines": { "node": ">=18" },
   "devDependencies": {
     "@types/node": "^22.10.0",
