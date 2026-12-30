@@ -22,7 +22,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import type { JSONRPCMessage } from "@modelcontextprotocol/sdk/types.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const log = (...a: unknown[]): void => console.error("[chatdash-mcp]", ...a);
 
 const apiKey = (process.env.CHATDASH_API_KEY ?? "").trim();
