@@ -1,0 +1,69 @@
+name: Publish chatdash-mcp-server
+
+# Release by pushing a version tag, e.g.:
+#   (edit packages/mcp/package.json version) → commit →
+#   git tag mcp-v0.1.1 && git push origin main --tags
+#
+# Auth is npm TRUSTED PUBLISHING (OIDC) — there is NO npm token / secret. You must
+# first add this repo+workflow as a trusted publisher on the npm package settings
+# (npmjs.com → chatdash-mcp-server → Settings → Trusted Publisher → GitHub Actions:
+#  repository hackdavid/chatdash-sdk, workflow "publish-mcp.yml"). Provenance (the
+# signed "built from this commit" attestation on the npm page) is generated automatically.
+on:
+  push:
+    tags:
+      - "mcp-v*"
+
+permissions:
+  contents: read
+  id-token: write # required for trusted publishing (OIDC) + provenance signing
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/mcp
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: "https://registry.npmjs.org"
+
+      # Trusted publishing (OIDC) requires npm >= 11.5.1; Node 20 ships npm 10.x.
+      - name: Use a trusted-publishing-capable npm
+        run: npm install -g npm@latest
+
+      - name: Install (clean, from the lockfile)
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      # Spawns the built bridge and drives the live demo. Informational: a prod blip
+      # shouldn't block a release, so it never fails the job.
+      - name: Smoke-test against the live demo (non-blocking)
+        run: npm test
+        continue-on-error: true
+
+      # Guard: the git tag must match the package version, so a release can't ship
+      # a version you didn't bump.
+      - name: Tag must match package.json version
+        run: |
+          PKG=$(node -p "require('./package.json').version")
+          TAG="${GITHUB_REF_NAME#mcp-v}"
+          echo "package.json=$PKG  tag=$TAG"
+          if [ "$PKG" != "$TAG" ]; then
+            echo "::error::tag mcp-v$TAG does not match package.json version $PKG"
+            exit 1
+          fi
+
+      # Trusted publishing: authenticated via OIDC (no NODE_AUTH_TOKEN), and npm
+      # generates the provenance attestation automatically.
+      - name: Publish to npm (trusted publishing + provenance)
+        run: npm publish --access public
