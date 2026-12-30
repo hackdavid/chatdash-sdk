@@ -1,0 +1,54 @@
+{
+  "name": "chatdash-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for chatdash — give any AI agent native messaging UI (dashboards, charts, tables, menus, carts, buttons, forms) that renders in ChatGPT, Claude, WhatsApp and Slack. A tiny, transparent stdio→remote bridge to the hosted chatdash MCP; no local engine, no credentials held. Works keyless against the public demo.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "chatdash-mcp-server": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "modelcontextprotocol",
+    "chatdash",
+    "ai-agents",
+    "agent-ui",
+    "generative-ui",
+    "llm-tools",
+    "tool-use",
+    "claude",
+    "claude-desktop",
+    "chatgpt",
+    "anthropic",
+    "cursor",
+    "whatsapp",
+    "slack",
+    "widgets",
+    "dashboards",
+    "stdio"
+  ],
+  "author": "chatdash (https://chatdash.dev)",
+  "homepage": "https://chatdash.dev/docs/mcp",
+  "bugs": { "url": "https://github.com/hackdavid/chatdash-sdk/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/hackdavid/chatdash-sdk.git", "directory": "packages/mcp" },
+  "publishConfig": { "access": "public" },
+  "engines": { "node": ">=18.17" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0"
+  }
+}

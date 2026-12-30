@@ -12,8 +12,8 @@ these packages stay tiny and never go out of date.
 |---|---|---|
 | [`chatdash`](packages/js) | `npm i chatdash` | Node / TypeScript |
 | [`chatdash`](packages/python) | `pip install chatdash` | Python |
-| Remote MCP | add `https://chatdash.dev/mcp` | any MCP client |
-| [`chatdash-mcp`](packages/mcp) | `npx -y chatdash-mcp` | MCP launcher (optional) |
+| Remote MCP | add `https://chatdash.dev/mcp` | any MCP client (recommended) |
+| [`chatdash-mcp-server`](packages/mcp) | `npx -y chatdash-mcp-server` | MCP launcher (optional — stdio-only clients) |
 
 ## Get an API key
 
