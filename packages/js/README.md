@@ -4,8 +4,10 @@ Official Node / TypeScript SDK for [chatdash](https://chatdash.dev) — render a
 agent's UI to any WhatsApp/Slack provider's payload and parse inbound webhooks,
 all over one hosted API with one API key.
 
+> **Status: preview — not on npm yet.** This client ships from this repo once stable. The MCP launcher [`chatdash-mcp-server`](../mcp) and the [remote MCP](https://chatdash.dev/mcp) are **live now**.
+
 ```bash
-npm i chatdash
+npm i chatdash   # coming soon
 ```
 
 **Two methods are the whole API:** `send` (outbound: render → payloads) and `parse`

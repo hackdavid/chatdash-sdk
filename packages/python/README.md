@@ -4,8 +4,10 @@ Official Python SDK for [chatdash](https://chatdash.dev) — render an AI agent'
 to any WhatsApp/Slack provider's payload and parse inbound webhooks, all over one
 hosted API with one API key.
 
+> **Status: preview — not on PyPI yet.** This client ships from this repo once stable. The MCP launcher [`chatdash-mcp-server`](../mcp) and the [remote MCP](https://chatdash.dev/mcp) are **live now**.
+
 ```bash
-pip install chatdash
+pip install chatdash   # coming soon
 ```
 
 **Two methods are the whole API:** `send` (outbound: render → payloads) and `parse`
