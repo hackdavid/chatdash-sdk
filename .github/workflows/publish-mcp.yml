@@ -29,12 +29,14 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           registry-url: "https://registry.npmjs.org"
 
-      # Trusted publishing (OIDC) requires npm >= 11.5.1; Node 20 ships npm 10.x.
+      # Trusted publishing (OIDC) requires npm >= 11.5.1; Node 22 ships npm 10.x.
+      # Pin the 11.x line rather than npm@latest: npm@12+ now requires Node >= 22.22/24,
+      # so a floating @latest breaks CI whenever npm's engine range moves ahead of our Node.
       - name: Use a trusted-publishing-capable npm
-        run: npm install -g npm@latest
+        run: npm install -g npm@^11.5.1
 
       - name: Install (clean, from the lockfile)
         run: npm ci
